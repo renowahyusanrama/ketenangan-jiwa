@@ -11,7 +11,7 @@ Aplikasi web untuk mengelola kajian/event islami secara online — melihat jadwa
 [![JavaScript](https://img.shields.io/badge/JavaScript-ESM-f7df1e?logo=javascript&logoColor=000)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-ffca28?logo=firebase&logoColor=000)](https://firebase.google.com)
 [![Tripay](https://img.shields.io/badge/Pembayaran-Tripay-0ea5e9)](https://tripay.co.id)
-[![Tests](https://img.shields.io/badge/tests-86%20passed-22c55e?logo=jest&logoColor=fff)](https://jestjs.io)
+[![Tests](https://img.shields.io/badge/tests-144%20passed-22c55e?logo=jest&logoColor=fff)](https://jestjs.io)
 
 </div>
 
@@ -138,6 +138,11 @@ npm test
 | Suite | Keterangan |
 |---|---|
 | `transactionValidator.test.js` | Validasi transaksi pembayaran |
+| `loginValidator.test.js` | Validasi form login |
+| `resetPasswordValidator.test.js` | Validasi email lupa password |
+| `eventFilter.test.js` | Pencarian & filter daftar event |
+| `ticketView.test.js` | Format rupiah, QR, dan instruksi pembayaran |
+| `tripay.test.js` | Signature, metode, status, dan callback Tripay |
 | `referralValidator.test.js` | Validasi kode & diskon referral |
 | `referralHelper.test.js` | Helper validasi referral |
 | `registrationValidator.test.js` | Validasi form registrasi akun |
