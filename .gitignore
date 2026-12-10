@@ -29,6 +29,11 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 
+# Cypress artifacts
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
 # nyc test coverage
 .nyc_output
 
@@ -85,7 +90,7 @@ build/
 .vscode/
 
 # Berkas tugas & artefak lokal yang tidak dipakai website
-modul1.txt
+modul*.txt
 modul2.pdf
 pengetesan/
 docs/
