@@ -2,7 +2,10 @@
   "name": "pengajian-online",
   "private": true,
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "serve": "python -m http.server 5500",
+    "cy:open": "cypress open --browser edge",
+    "cy:run": "cypress run --browser edge"
   },
   "dependencies": {
     "axios": "^1.13.2",
@@ -13,6 +16,7 @@
     "resend": "^2.1.0"
   },
   "devDependencies": {
+    "cypress": "^16.5.1",
     "jest": "^30.4.2"
   }
 }

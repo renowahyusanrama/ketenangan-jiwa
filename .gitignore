@@ -29,6 +29,11 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 
+# Cypress artifacts
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
 # nyc test coverage
 .nyc_output
 
@@ -46,6 +51,9 @@ build/Release
 
 # Dependency directories
 node_modules/
+
+# Alat bantu parse lokal (firecrawl)
+.firecrawl/
 
 # Optional npm cache directory
 .npm
@@ -77,3 +85,21 @@ node_modules/
 # Build output (jika ada)
 dist/
 build/
+
+# Editor / IDE (setting lokal, tidak penting untuk website)
+.vscode/
+
+# Berkas tugas & artefak lokal yang tidak dipakai website
+modul*.txt
+modul2.pdf
+pengetesan/
+docs/
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dokumen lokal (PDF & XLSX) - tidak ikut di-push
+*.pdf
+*.xlsx

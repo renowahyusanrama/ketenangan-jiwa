@@ -44,22 +44,26 @@
     </div>
 
     <!-- ================= NAVBAR ================= -->
-    <header class="site-header pb-3">
-      <div class="container nav nav-shell">
-        <div class="nav-left">
-          <button class="nav-burger" id="menuOpen" aria-label="Buka menu">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-shell">
+        <!-- Tombol menu (mobile) -->
+        <button class="nav-burger" id="menuOpen" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
 
-        <a
-          class="brand brand-center"
-          href="#beranda"
-          aria-label="Kembali ke beranda"
-        >
-          <img src="images/logo.png" alt="ketenangan jiwa" />
+        <!-- Brand -->
+        <a class="brand" href="#beranda" aria-label="Kembali ke beranda">
+          <img src="images/logo.png" alt="Ketenangan Jiwa" />
         </a>
 
+        <!-- Navigasi utama (desktop) -->
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="#beranda" class="active">Beranda</a>
+          <a href="#event">Event</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+
+        <!-- Aksi kanan -->
         <div class="nav-right">
           <button
             class="icon-btn cart-btn"
@@ -90,7 +94,7 @@
           <span aria-hidden="true">×</span>
         </button>
         <ul class="menu-list">
-          <li><a href="#beranda">Home</a></li>
+          <li><a href="#beranda">Beranda</a></li>
           <li><a href="#event">Event</a></li>
           <li><a href="#kontak">Kontak</a></li>
         </ul>
@@ -189,6 +193,41 @@
         <h2 class="section-title" data-animate="fade-up">
           Event & Kajian Mendatang
         </h2>
+
+        <div
+          class="event-toolbar flex flex-col gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between"
+          data-animate="fade-up"
+        >
+          <div class="relative w-full sm:max-w-sm">
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            ></i>
+            <input
+              id="eventSearch"
+              type="search"
+              placeholder="Cari event / kajian..."
+              aria-label="Cari event"
+              class="w-full rounded-full border border-gray-200 bg-white pl-10 pr-4 py-2.5 text-sm outline-none focus:border-[#3775B5] focus:ring-2 focus:ring-[#3775B5]/20"
+            />
+          </div>
+          <select
+            id="eventFilter"
+            aria-label="Filter kategori"
+            class="rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#3775B5]"
+          >
+            <option value="">Semua Kategori</option>
+            <option value="Tafsir">Tafsir</option>
+            <option value="Fiqih">Fiqih</option>
+            <option value="Hadits">Hadits</option>
+            <option value="Tahsin">Tahsin</option>
+            <option value="Sirah">Sirah</option>
+            <option value="Parenting">Parenting</option>
+          </select>
+        </div>
+
+        <p id="eventEmptyState" class="muted text-center hidden">
+          Tidak ada event yang cocok dengan pencarian atau filter Anda.
+        </p>
 
         <div class="event-slider single" data-animate="fade-up">
           <button
@@ -590,6 +629,6 @@
     <script type="module" src="js/events_feed.js"></script>
     <script src="js/home_page.js"></script>
     <!-- Auth (Google Login) -->
-    <script type="module" src="js/auth.js?v=3"></script>
+    <script type="module" src="js/auth.js?v=4"></script>
   </body>
 </html>
