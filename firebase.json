@@ -30,10 +30,46 @@
       "*.log",
       "set-admin.js",
       "seed-events.js",
-      "backfill_seats.js"
+      "backfill_seats.js",
+      "serviceAccountKey.json",
+      "**/serviceAccountKey.json",
+      "**/*.bak-*",
+      "api/**",
+      "docs/**",
+      "evidence/**",
+      "cypress/**",
+      "coverage/**",
+      "pengetesan/**",
+      ".firecrawl/**",
+      "README.md",
+      "READM.md",
+      "cypress.config.js",
+      "tailwind.modul6.config.js",
+      "tailwind.modul6.input.css",
+      "*.pdf",
+      "*.xlsx",
+      "*.docx",
+      "*.zip",
+      "*.patch",
+      "~$*",
+      "src/**",
+      "__tests__/**",
+      "modul*.txt",
+      "docs",
+      "evidence",
+      "api",
+      "src",
+      "__tests__",
+      "cypress",
+      "coverage",
+      "pengetesan",
+      "functions"
     ],
     "rewrites": [
-      { "source": "/api/**", "function": "api" }
+      {
+        "source": "/api/**",
+        "function": "api"
+      }
     ]
   }
 }

@@ -3,37 +3,50 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ketenangan jiwa</title>
+    <title>Ketenangan Jiwa — Pengajian Online & Tiket Kajian Islami</title>
+    <meta
+      name="description"
+      content="Ketenangan Jiwa: jadwal kajian islami, pendaftaran event, pembelian tiket, e-ticket ber-QR, serta dzikir pagi, sore, dan sholawatan."
+    />
 
     <!-- TAILWIND WAJIB PALING ATAS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/tailwind.css" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/coolvetica" />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.cdnfonts.com/css/coolvetica"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Pacifico:wght@400&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-
-    <!-- FontAwesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/coolvetica" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Pacifico:wght@400&display=swap"
+      />
+    </noscript>
 
     <!-- CSS lokal -->
+    <link rel="preload" as="image" href="images/optimized/slider-1.jpg" fetchpriority="high" />
     <link rel="stylesheet" href="css/home_page.css" />
-    <link rel="icon" type="image/png" href="images/logokj.png" />
+    <link rel="icon" type="image/png" href="images/optimized/logokj.png" />
   </head>
   <body>
     <!-- Gate: wajib login sebelum akses konten -->
     <div id="auth-gate" class="auth-gate hidden">
       <div class="gate-card">
         <div class="gate-logo">
-          <img src="images/logokj.png" alt="ketenangan jiwa" />
+          <img src="images/optimized/logokj.png" alt="ketenangan jiwa" />
         </div>
         <h2>Masuk untuk melanjutkan</h2>
         <p>
@@ -53,7 +66,7 @@
 
         <!-- Brand -->
         <a class="brand" href="#beranda" aria-label="Kembali ke beranda">
-          <img src="images/logo.png" alt="Ketenangan Jiwa" />
+          <img src="images/optimized/logo.png" alt="Ketenangan Jiwa" />
         </a>
 
         <!-- Navigasi utama (desktop) -->
@@ -70,14 +83,14 @@
             id="cartToggle"
             aria-label="Buka keranjang"
           >
-            <img src="images/Cart.png" alt="Keranjang" />
+            <img src="images/optimized/cart-icon.png" alt="Keranjang" />
           </button>
           <button
             class="icon-btn profile-btn"
             id="profileBtn"
             aria-label="Profil"
           >
-            <img src="images/Profile.png" alt="Profil" />
+            <img src="images/optimized/profile-icon.png" alt="Profil" />
           </button>
           <div id="profileDropdown" class="profile-dropdown hidden"></div>
         </div>
@@ -88,7 +101,7 @@
     <div id="menuOverlay" class="menu-overlay">
       <div class="menu-panel">
         <div class="menu-logo">
-          <img src="images/logokj.png" alt="Ketenangan Jiwa" />
+          <img src="images/optimized/logokj.png" alt="Ketenangan Jiwa" />
         </div>
         <button class="overlay-close" id="menuClose" aria-label="Tutup menu">
           <span aria-hidden="true">×</span>
@@ -140,15 +153,19 @@
     </div>
 
     <!-- ================= HERO (DENGAN SLIDER) ================= -->
-    <section id="beranda" class="relative w-full overflow-hidden">
+    <main>
+      <h1 class="sr-only">
+        Ketenangan Jiwa — Pengajian Online & Tiket Kajian Islami
+      </h1>
+      <section id="beranda" class="relative w-full overflow-hidden">
       <!-- Wrapper -->
       <div class="w-full overflow-hidden relative">
         <!-- Tombol Navigasi Slider -->
-        <button id="heroPrevBtn" class="absolute top-1/2 left-4 -translate-y-1/2 z-10 bg-white/30 hover:bg-white/50 text-white rounded-full w-10 h-10 flex items-center justify-center focus:outline-none">
-          <i class="fa-solid fa-chevron-left"></i>
+        <button id="heroPrevBtn" class="absolute top-1/2 left-4 -translate-y-1/2 z-10 bg-white/30 hover:bg-white/50 text-white rounded-full w-10 h-10 flex items-center justify-center focus:outline-none" aria-label="Slide sebelumnya">
+          <svg class="svg-icon" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <button id="heroNextBtn" class="absolute top-1/2 right-4 -translate-y-1/2 z-10 bg-white/30 hover:bg-white/50 text-white rounded-full w-10 h-10 flex items-center justify-center focus:outline-none">
-          <i class="fa-solid fa-chevron-right"></i>
+        <button id="heroNextBtn" class="absolute top-1/2 right-4 -translate-y-1/2 z-10 bg-white/30 hover:bg-white/50 text-white rounded-full w-10 h-10 flex items-center justify-center focus:outline-none" aria-label="Slide berikutnya">
+          <svg class="svg-icon" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
         <div
           id="heroSlider"
@@ -156,33 +173,62 @@
         >
           <!-- SLIDE 1 -->
           <div class="flex-shrink-0 w-full relative hero-slide">
-            <img src="images/Slider 1.jpg" class="w-full brightness-75" />
+            <img
+              src="images/optimized/slider-1.jpg"
+              alt="Kajian Ketenangan Jiwa"
+              width="1920"
+              height="903"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full brightness-75"
+            />
           </div>
 
           <!-- SLIDE 2 -->
           <div class="flex-shrink-0 w-full relative hero-slide">
-            <img src="images/Slider 2.jpg" class="w-full brightness-75" />
+            <img
+              src="images/optimized/slider-2.jpg"
+              alt="Kajian Ketenangan Jiwa"
+              width="1920"
+              height="853"
+              decoding="async"
+              class="w-full brightness-75"
+            />
           </div>
 
           <!-- SLIDE 3 -->
           <div class="flex-shrink-0 w-full relative hero-slide">
-            <img src="images/Slider 3.jpg" class="w-full brightness-75" />
+            <img
+              src="images/optimized/slider-3.jpg"
+              alt="Kajian Ketenangan Jiwa"
+              width="1920"
+              height="853"
+              decoding="async"
+              class="w-full brightness-75"
+            />
           </div>
         </div>
       </div>
 
       <div class="flex justify-center mt-4 gap-3">
         <button
+          type="button"
           class="indicator w-3 h-3 bg-white/80 rounded-full"
           data-index="0"
+          aria-label="Tampilkan slide 1"
+          aria-current="true"
         ></button>
         <button
+          type="button"
           class="indicator w-3 h-3 bg-white/40 rounded-full"
           data-index="1"
+          aria-label="Tampilkan slide 2"
         ></button>
         <button
+          type="button"
           class="indicator w-3 h-3 bg-white/40 rounded-full"
           data-index="2"
+          aria-label="Tampilkan slide 3"
         ></button>
       </div>
     </section>
@@ -199,9 +245,7 @@
           data-animate="fade-up"
         >
           <div class="relative w-full sm:max-w-sm">
-            <i
-              class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-            ></i>
+            <svg class="svg-icon absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input
               id="eventSearch"
               type="search"
@@ -235,7 +279,7 @@
             type="button"
             aria-label="Event sebelumnya"
           >
-            <i class="fa-solid fa-chevron-left"></i>
+            <svg class="svg-icon" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
           </button>
 
           <div class="event-slider-window">
@@ -247,7 +291,7 @@
             type="button"
             aria-label="Event berikutnya"
           >
-            <i class="fa-solid fa-chevron-right"></i>
+            <svg class="svg-icon" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
 
@@ -294,7 +338,7 @@
               />
             </svg>
             <div class="dzikir-overlay"></div>
-            <img src="images/dzikirpagi.png" alt="" />
+            <img src="images/optimized/dzikir-pagi.jpg" alt="" width="626" height="417" loading="lazy" decoding="async" />
             <div class="dzikir-text">Dzikir Di Waktu Pagi</div>
           </a>
 
@@ -314,7 +358,7 @@
               />
             </svg>
             <div class="dzikir-overlay"></div>
-            <img src="images/dzikirsore.png" alt="" />
+            <img src="images/optimized/dzikir-sore.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async" />
             <div class="dzikir-text">Dzikir Di Waktu Sore</div>
           </a>
 
@@ -334,15 +378,16 @@
               />
             </svg>
             <div class="dzikir-overlay"></div>
-            <img src="images/sholawatan.png" alt="" />
+            <img src="images/optimized/sholawatan.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async" />
             <div class="dzikir-text">Sholawatan</div>
           </a>
         </div>
       </div>
     </section>
+    </main>
 
     <!-- =============== FOOTER MIRIP DIZZY STORE (FINAL) =============== -->
-    <footer id="kontak" class="text-gray-300 py-16">
+    <footer id="kontak" class="text-white py-16">
       <div
         class="mx-auto bg-[#3775B5] rounded-[32px] p-12 md:p-14 shadow-xl max-w-[95%] md:max-w-[1240px]"
       >
@@ -353,7 +398,10 @@
           <div>
             <div class="flex items-center gap-4 mb-6">
               <img
-                src="images/logokj.png"
+                src="images/optimized/logokj.png"
+                alt="Ketenangan Jiwa"
+                width="1000"
+                height="1000"
                 class="w-14 h-14 rounded-full bg-white p-1"
               />
               <h2 class="text-white font-extrabold text-3xl tracking-wide">
@@ -362,7 +410,7 @@
             </div>
 
             <p
-              class="text-lg text-gray-100 leading-relaxed font-medium max-w-3xl"
+              class="text-lg text-white leading-relaxed font-medium max-w-3xl"
             >
               Ketenangan Jiwa hadir membantu setiap muslim menemukan dan
               mengikuti kajian Islam terpercaya dalam satu tempat yang mudah
@@ -374,7 +422,7 @@
 
           <!-- KONTAK SAJA (BANTUAN & IKUTI KAMI DIHAPUS) -->
           <div>
-            <h4 class="text-white font-bold mb-5 text-lg uppercase">
+            <h3 class="text-white font-bold mb-5 text-lg uppercase">
               Kontak Kami
             </h4>
             <ul class="space-y-3 text-[17px] font-medium">
@@ -391,7 +439,7 @@
 
         <div class="border-t border-gray-700 mt-16 pt-6 flex justify-center">
           <p
-            class="text-center text-[16px] text-gray-300 font-semibold tracking-wide leading-relaxed"
+            class="text-center text-[16px] text-white font-semibold tracking-wide leading-relaxed"
           >
             © <span id="year"></span> Ketenangan Jiwa — All Rights Reserved.
           </p>
@@ -413,7 +461,7 @@
         target="_blank"
         rel="noopener"
       >
-        <img src="images/Instagram.png" alt="Instagram" />
+        <img src="images/optimized/instagram-icon.png" alt="Instagram" loading="lazy" decoding="async" />
       </a>
       <a
         class="fs-btn tk"
@@ -422,7 +470,7 @@
         target="_blank"
         rel="noopener"
       >
-        <img src="images/Tiktok.png" alt="TikTok" />
+        <img src="images/optimized/tiktok-icon.png" alt="TikTok" loading="lazy" decoding="async" />
       </a>
     </div>
 
@@ -438,12 +486,12 @@
 
       <div class="modal-dialog" role="document" aria-labelledby="loginTitle">
         <button class="modal-close" aria-label="Tutup" data-close="true">
-          <i class="fa-solid fa-xmark"></i>
+          <svg class="svg-icon" style="width:20px;height:20px" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
 
         <div class="modal-header">
           <div class="modal-logo">
-            <img src="images/logokj.png" alt="ketenangan jiwa" />
+            <img src="images/optimized/logokj.png" alt="ketenangan jiwa" />
           </div>
           <h3 id="loginTitle">Selamat Datang</h3>
           <p class="modal-sub">
@@ -481,6 +529,7 @@
         dotsHero.forEach((dot, i) => {
           dot.classList.toggle("bg-white/80", i === indexHero);
           dot.classList.toggle("bg-white/40", i !== indexHero);
+          dot.setAttribute("aria-current", i === indexHero ? "true" : "false");
         });
       }
 

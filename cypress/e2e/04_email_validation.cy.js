@@ -9,12 +9,20 @@ describe("Validasi email peserta", () => {
 
     cy.openFirstEvent();
 
+    cy.get("@eventTitle").then((title) => {
+      cy.get("#eventTitle").should("have.text", title);
+    });
+    cy.get("#priceRegularLabel").should("not.be.empty");
     cy.get("#paymentForm").should("be.visible");
+
     cy.get('#paymentForm input[name="name"]').clear().type("Reno Test");
     cy.get('#paymentForm label[for="male"]').click();
     cy.get("#male").should("be.checked");
     cy.get('#paymentForm input[name="email"]').clear().type("reno@yahoo.com");
     cy.get('#paymentForm input[name="phone"]').clear().type("081234567890");
+
+    cy.wait(700);
+
     cy.get("#payNowBtn").click();
 
     cy.get("#paymentHint")

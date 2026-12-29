@@ -793,6 +793,17 @@ body.no-scroll {
     will-change: transform;
     align-items: stretch;
 }
+/* Reserve space while event cards are fetched to prevent layout shift */
+#eventCards {
+    min-height: 640px;
+}
+
+@media (max-width: 720px) {
+    #eventCards {
+        min-height: 480px;
+    }
+}
+
 
 .event-slider.single .event-track {
     justify-content: center;
@@ -2241,4 +2252,32 @@ body.auth-locked>*:not(#auth-gate):not(#loginModal) {
 .order-card .badge {
     font-size: 12px;
     padding: 6px 12px;
+}
+
+/* Inline SVG icons (menggantikan Font Awesome di halaman utama) */
+.svg-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: -0.125em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+.meta .svg-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    color: var(--primary);
+}
+
+.order-card-meta .svg-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
 }

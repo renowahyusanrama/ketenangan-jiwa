@@ -208,8 +208,8 @@ function buildOrderCardHtml(order) {
         <div><span class="order-label">Metode</span><span class="order-value">${method}</span></div>
       </div>
       <div class="order-card-meta">
-        <span><i class="fa-regular fa-clock"></i> ${formatDateTime(order.createdAt || order.created_at)}</span>
-        <span><i class="fa-solid fa-hashtag"></i> ${reference}</span>
+        <span><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${formatDateTime(order.createdAt || order.created_at)}</span>
+        <span><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> ${reference}</span>
       </div>
     </article>
   `;

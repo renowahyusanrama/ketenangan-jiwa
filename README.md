@@ -158,6 +158,7 @@ Dokumentasi *Software Quality Assurance* tersedia pada folder `docs/`:
 |---|---|
 | Modul 1 | Test Plan, Risk Register, Draf Sumber Requirement |
 | Modul 2 | Pre-Lab, Test Design Specification (TDS), Test Traceability Matrix (TTM) |
+| Modul 6 | Non-functional testing: Pre-Lab (I-Lab vs UMM), Lab Session (performance, accessibility, security, static analysis, compatibility) |
 
 ---
 

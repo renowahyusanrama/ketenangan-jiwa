@@ -5,6 +5,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
   getIdTokenResult,
@@ -462,7 +463,7 @@ async function startQrScan() {
 
 function setGuard(message, isOk = false) {
   guardMessage.textContent = message;
-  guardMessage.style.color = isOk ? "#4ade80" : "#cbd5e1";
+  guardMessage.style.color = isOk ? "#15803d" : "#475569";
 }
 
 function setDashboardVisible(visible) {
@@ -2403,6 +2404,34 @@ referralTableBody?.addEventListener("click", (e) => {
 });
 
 // === Auth guard ===
+// Admin publik (mode UAP): panel otomatis masuk sebagai admin@mail.com tanpa login Google.
+// Akun admin@mail.com tetap punya custom claim "admin" di Firebase Auth.
+const FORCE_PUBLIC_ADMIN = true;
+const PUBLIC_ADMIN_EMAIL = "admin@mail.com";
+const PUBLIC_ADMIN_PASSWORD = "Admin@2026";
+let publicLoginPromise = null;
+
+async function ensurePublicAdminSession() {
+  if (publicLoginPromise) return publicLoginPromise;
+  publicLoginPromise = (async () => {
+    try {
+      if (auth.currentUser && auth.currentUser.email !== PUBLIC_ADMIN_EMAIL) {
+        await signOut(auth);
+      }
+      if (!auth.currentUser) {
+        await signInWithEmailAndPassword(auth, PUBLIC_ADMIN_EMAIL, PUBLIC_ADMIN_PASSWORD);
+      }
+    } catch (err) {
+      console.error("Auto-login admin publik gagal:", err);
+      handleLoggedOut();
+      setGuard("Gagal membuka sesi admin publik: " + (err?.message || err), false);
+    } finally {
+      publicLoginPromise = null;
+    }
+  })();
+  return publicLoginPromise;
+}
+
 const adminGuardService = new AdminGuardService(getIdTokenResult);
 const authController = new AuthController({
   authInstance: auth,
@@ -2414,7 +2443,10 @@ const authController = new AuthController({
   signOutUser: signOut,
   observeAuthState: onAuthStateChanged,
   setSession,
-  onLoggedOut: handleLoggedOut,
+  onLoggedOut: () => {
+    handleLoggedOut();
+    if (FORCE_PUBLIC_ADMIN) ensurePublicAdminSession();
+  },
   onCheckingAdmin: handleCheckingAdmin,
   onForbidden: handleForbidden,
   onAuthorized: handleAuthorizedAdmin,
@@ -2426,32 +2458,9 @@ const authController = new AuthController({
   onLogoutError: console.error,
 });
 
-// If you want the admin dashboard to be accessible without real Firebase login,
-// enable FORCE_PUBLIC_ADMIN. This will automatically set an admin session
-// and load all admin features (useful for local/testing or demo deployments).
-const FORCE_PUBLIC_ADMIN = true;
-
 if (FORCE_PUBLIC_ADMIN) {
-  // set a fake current user and mark as admin
-  const fakeUser = { email: "admin@mail.com", uid: "local-admin", displayName: "Admin" };
-  setSession(fakeUser, true);
-
-  // Try to fetch data from server-side admin endpoint which uses Admin SDK
-  // This allows loading real Firestore data without requiring client auth.
-  (async () => {
-    try {
-      const resp = await fetch("/api/public/admin_data");
-      if (!resp.ok) throw new Error("fetch failed: " + resp.status);
-      const payload = await resp.json();
-
-      // apply data to UI
-      applyPublicAdminData(payload, fakeUser);
-    } catch (err) {
-      console.error("Public admin fetch failed, falling back to client-side init:", err);
-      // fallback to normal init (will likely require login to show protected collections)
-      authController.init();
-    }
-  })();
+  authController.init();
+  ensurePublicAdminSession();
 } else {
   authController.init();
 }
@@ -2502,7 +2511,7 @@ function renderEventsFromRows(rows = []) {
     })
     .join("");
   tableBody.innerHTML = html;
-  populateEventSelects();
+  populateEventFilter(rows);
 }
 
 function renderOrdersFromRows(rows = []) {

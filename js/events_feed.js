@@ -150,7 +150,7 @@ function renderList(data) {
       return `
         <article class="card">
           <div class="card-media${soldOut ? " has-sold-out" : ""}">
-            <img src="${e.imageUrl || "./images/placeholder.jpg"}" alt="${e.title || ""}" />
+            <img src="${e.imageUrl || "./images/placeholder.jpg"}" alt="${e.title || ""}" loading="lazy" decoding="async" />
             ${soldOut ? '<span class="sold-out-badge">SOLD OUT</span>' : ""}
             ${e.category ? `<span class="chip chip-green">${e.category}</span>` : ""}
           </div>
@@ -158,9 +158,9 @@ function renderList(data) {
             <h3>${e.title || "-"}</h3>
             <p>${e.tagline || e.description || ""}</p>
             <ul class="meta">
-              <li><i class="fa-regular fa-calendar-days"></i> ${e.schedule || ""} ${e.time || ""}</li>
-              <li><i class="fa-solid fa-location-dot"></i> ${e.location || ""}</li>
-              ${e.speaker ? `<li><i class="fa-regular fa-user"></i> ${e.speaker}</li>` : ""}
+              <li><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ${e.schedule || ""} ${e.time || ""}</li>
+              <li><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ${e.location || ""}</li>
+              ${e.speaker ? `<li><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${e.speaker}</li>` : ""}
             </ul>
             <div class="card-footer">
               <a href="event-detail.html?event=${slug}" class="btn btn-primary">Daftar</a>
